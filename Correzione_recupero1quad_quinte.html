@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Correzione – Ripasso e recupero (primo quadrimestre)</title>
+
+  <!-- ========== MathJax CONFIG (prima della libreria) ========== -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      },
+      options: {
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    :root{
+      --bg1:#f7fbff;
+      --bg2:#f2f7ff;
+      --card:#ffffffcc;
+      --stroke:#d9e4ff;
+      --text:#1d2b3a;
+      --muted:#516577;
+      --accent:#4f7cff;
+      --accent2:#7dd3c7;
+      --shadow: 0 14px 40px rgba(40,70,120,.12);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 10%, #eaf1ff 0%, transparent 55%),
+                  radial-gradient(1000px 700px at 80% 20%, #e9fff9 0%, transparent 55%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+
+    .wrap{
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 18px 70px;
+    }
+
+    header{
+      background: linear-gradient(135deg, rgba(79,124,255,.14), rgba(125,211,199,.16));
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 18px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+    }
+    header:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(700px 300px at 30% 0%, rgba(79,124,255,.22), transparent 65%),
+                  radial-gradient(700px 300px at 70% 100%, rgba(125,211,199,.24), transparent 65%);
+      filter: blur(2px);
+      opacity:.9;
+      pointer-events:none;
+    }
+    header .inner{ position:relative; }
+    h1{
+      margin: 0 0 6px;
+      font-size: 20px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      line-height:1.45;
+      font-size: 14px;
+    }
+
+    /* Tabs */
+    .tabs{
+      margin-top: 16px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .tabbtn{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.7);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 650;
+      color: var(--muted);
+      transition: transform .12s ease, background .2s ease, border-color .2s ease;
+      box-shadow: 0 10px 26px rgba(40,70,120,.08);
+      user-select:none;
+    }
+    .tabbtn:hover{ transform: translateY(-1px); }
+    .tabbtn.active{
+      color: var(--text);
+      border-color: rgba(79,124,255,.45);
+      background: linear-gradient(135deg, rgba(79,124,255,.14), rgba(125,211,199,.14));
+    }
+
+    .panel{ display:none; margin-top: 18px; }
+    .panel.active{ display:block; animation: fadeUp .25s ease both; }
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(8px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardTop{
+      padding: 14px 14px 10px;
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+    }
+    .badge{
+      min-width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg, rgba(79,124,255,.18), rgba(125,211,199,.22));
+      border: 1px solid rgba(79,124,255,.25);
+      font-weight: 800;
+    }
+    .card h3{
+      margin:0;
+      font-size: 15.5px;
+      letter-spacing:.2px;
+    }
+    .stmt{
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.52;
+      font-size: 14px;
+    }
+
+    .actions{
+      padding: 0 14px 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .btn{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.78);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 650;
+      transition: transform .12s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn.primary{
+      border-color: rgba(79,124,255,.45);
+      background: linear-gradient(135deg, rgba(79,124,255,.12), rgba(125,211,199,.12));
+    }
+    .hint{
+      color: var(--muted);
+      font-size: 13px;
+      margin-left:auto;
+    }
+
+    /* Collapsible */
+    .collapsible{
+      padding: 0 14px 14px;
+    }
+    .box{
+      border: 1px dashed rgba(79,124,255,.35);
+      border-radius: 14px;
+      background: rgba(255,255,255,.65);
+      overflow:hidden;
+    }
+    .boxHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 10px 12px;
+      cursor:pointer;
+      user-select:none;
+      gap:12px;
+    }
+    .boxHeader strong{ font-size: 14px; }
+    .chev{
+      width: 28px; height: 28px;
+      border-radius: 10px;
+      border:1px solid var(--stroke);
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.7);
+      transition: transform .2s ease;
+      flex: 0 0 auto;
+    }
+
+    .boxBody{
+      max-height: 0;
+      overflow:hidden;
+      transition: max-height .35s ease;
+      border-top: 1px solid rgba(217,228,255,.85);
+    }
+    .boxBodyInner{
+      padding: 12px 12px 12px;
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .box.open .boxBody{ max-height: 1200px; }
+    .box.open .chev{ transform: rotate(180deg); }
+
+    .mini{
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(125,211,199,.35);
+      background: rgba(240,255,251,.6);
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height:1.55;
+    }
+
+    /* Summary table */
+    .summary{
+      margin-top: 18px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .summary .head{
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(79,124,255,.10), rgba(125,211,199,.10));
+      border-bottom: 1px solid rgba(217,228,255,.9);
+      font-weight: 800;
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(217,228,255,.9);
+      vertical-align: top;
+    }
+    th{
+      text-align:left;
+      color: var(--muted);
+      font-weight: 750;
+      width: 24%;
+      background: rgba(255,255,255,.55);
+    }
+    tr:last-child td, tr:last-child th{ border-bottom:none; }
+
+    .footerNote{
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      text-align:center;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ transition:none !important; animation:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="inner">
+        <h1>Correzione – Ripasso e recupero (primo quadrimestre)</h1>
+        <p class="sub">
+          Testo degli esercizi sempre visibile. Per ogni punto trovi <b>Soluzione</b> e <b>Ripasso teorico</b> a scomparsa (clic).
+          Le formule sono in MathJax: usa $...$ in linea e $$...$$ in blocco.
+        </p>
+        <div class="tabs" role="tablist" aria-label="Selezione versione">
+          <button class="tabbtn active" data-tab="A" role="tab" aria-selected="true">Versione A (α)</button>
+          <button class="tabbtn" data-tab="B" role="tab" aria-selected="false">Versione B (β)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== PANEL A ===================== -->
+    <section id="panel-A" class="panel active" role="tabpanel" aria-label="Versione A">
+      <div class="grid">
+        <!-- 1 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">1</div>
+            <div>
+              <h3>Vero o falso? (con motivazione)</h3>
+              <p class="stmt">
+                a) Se $F(x)$ è una primitiva di $f(x)$, allora $F(x)$ è unica. <br>
+                b) $\int [f(x)\pm g(x)]\,dx=\int f(x)\,dx \pm \int g(x)\,dx$ <br>
+                c) $\int f(x)g(x)\,dx = \left(\int f(x)\,dx\right)\left(\int g(x)\,dx\right)$ <br>
+                d) Se $\int_a^b f(x)\,dx=0$, allora $f(x)=0$.
+              </p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-1A">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-1A">Mostra/Nascondi teoria</button>
+            <span class="hint">Suggerimento: qui contano le proprietà e i controesempi.</span>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-1A">
+              <div class="boxHeader" data-header="sol-1A">
+                <strong>Soluzione (V/F + motivo)</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <ul>
+                    <li>
+                      <b>a) Falso.</b> Se $F$ è una primitiva, allora anche $F(x)+C$ (con $C\in\mathbb{R}$) è una primitiva:
+                      le primitive non sono uniche, ma formano una famiglia.
+                    </li>
+                    <li>
+                      <b>b) Vero.</b> L’integrale indefinito è lineare: la somma (o differenza) degli integrandi corrisponde
+                      alla somma (o differenza) delle primitive.
+                    </li>
+                    <li>
+                      <b>c) Falso.</b> In generale l’integrale del prodotto <i>non</i> è il prodotto degli integrali.
+                      Controesempio: $f(x)=g(x)=1$. Allora $\int 1\cdot 1\,dx=\int 1\,dx=x+C$,
+                      mentre $(\int 1\,dx)(\int 1\,dx)=(x+C_1)(x+C_2)$ non coincide con $x+C$.
+                    </li>
+                    <li>
+                      <b>d) Falso.</b> Può succedere che l’area algebrica si annulli senza che $f$ sia identicamente nulla.
+                      Esempio: $f(x)=x$ su $[-1,1]$ ha $\int_{-1}^1 x\,dx=0$ ma $f(x)\neq 0$ per $x\neq 0$.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-1A" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-1A">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    <b>1)</b> Se $F'(x)=f(x)$, allora tutte le primitive sono $F(x)+C$. <br>
+                    <b>2)</b> Linearità: $\int(\alpha f+\beta g)=\alpha\int f+\beta\int g$. <br>
+                    <b>3)</b> Proprietà “false tipiche”: prodotto e quoziente <i>non</i> si separano in integrale. <br>
+                    <b>4)</b> $\int_a^b f=0$ significa “area algebrica nulla”, non “funzione nulla”.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">2</div>
+            <div>
+              <h3>Volume di rotazione (attorno all’asse $x$)</h3>
+              <p class="stmt">
+                Arco di parabola in figura: $y=\sqrt{x}$, da $x=1$ a $x=4$. Rotazione completa attorno all’asse $x$.
+              </p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-2A">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-2A">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-2A">
+              <div class="boxHeader" data-header="sol-2A">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Metodo dei dischi:
+                  $$V=\pi\int_{1}^{4}\big(y\big)^2\,dx=\pi\int_{1}^{4}(\sqrt{x})^2\,dx=\pi\int_{1}^{4}x\,dx.$$
+                  $$V=\pi\left[\frac{x^2}{2}\right]_{1}^{4}=\pi\left(\frac{16}{2}-\frac{1}{2}\right)=\frac{15}{2}\pi.$$
+                  <b>Risultato:</b> $$\boxed{V=\frac{15}{2}\pi}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-2A" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-2A">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Se ruoti attorno all’asse $x$ la regione sotto $y=f(x)\ge 0$, il volume è
+                    $$V=\pi\int_a^b [f(x)]^2\,dx.$$
+                    È il “metodo dei dischi” (raggio = $f(x)$).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">3</div>
+            <div>
+              <h3>Area tra due grafici</h3>
+              <p class="stmt">
+                In figura: $f(x)=2x^2+x-1$. La retta $g(x)$ passa per i punti $(-1,0)$ e $(1,2)$.
+                Calcolare l’area della regione limitata dai grafici.
+              </p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-3A">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-3A">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-3A">
+              <div class="boxHeader" data-header="sol-3A">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Dalla figura, $g(x)$ è la retta per $(-1,0)$ e $(1,2)$:
+                  $$m=\frac{2-0}{1-(-1)}=1 \;\Rightarrow\; g(x)=x+1.$$
+                  Intersezioni:
+                  $$2x^2+x-1=x+1 \;\Rightarrow\; 2x^2-2=0 \;\Rightarrow\; x=\pm 1.$$
+                  Nell’intervallo $[-1,1]$ la retta sta sopra la parabola (ad es. a $x=0$: $g(0)=1$, $f(0)=-1$).
+                  Quindi
+                  $$A=\int_{-1}^{1}\big(g(x)-f(x)\big)\,dx
+                     =\int_{-1}^{1}\Big[(x+1)-(2x^2+x-1)\Big]dx$$
+                  $$=\int_{-1}^{1}(2-2x^2)\,dx
+                     =2\int_{-1}^{1}(1-x^2)\,dx
+                     =2\left[x-\frac{x^3}{3}\right]_{-1}^{1}.$$
+                  $$A=2\left[\left(1-\frac13\right)-\left(-1+\frac13\right)\right]
+                     =2\left(\frac{2}{3}+\frac{2}{3}\right)=\frac{8}{3}.$$
+                  <b>Risultato:</b> $$\boxed{A=\frac{8}{3}}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-3A" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-3A">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Area tra due curve $y=g(x)$ (sopra) e $y=f(x)$ (sotto) tra $x=a$ e $x=b$:
+                    $$A=\int_a^b\big(g(x)-f(x)\big)\,dx.$$
+                    Prima si trovano le intersezioni risolvendo $f(x)=g(x)$.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">4</div>
+            <div>
+              <h3>Integrale</h3>
+              <p class="stmt">Calcola: $$\int \frac{x^3+3x^2+2x}{x+2}\,dx$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-4A">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-4A">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-4A">
+              <div class="boxHeader" data-header="sol-4A">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Scomposizione con divisione polinomiale:
+                  $$\frac{x^3+3x^2+2x}{x+2}=x^2+x \quad (\text{resto }0).$$
+                  Quindi
+                  $$\int \frac{x^3+3x^2+2x}{x+2}\,dx=\int (x^2+x)\,dx
+                    =\frac{x^3}{3}+\frac{x^2}{2}+C.$$
+                  <b>Risultato:</b> $$\boxed{\frac{x^3}{3}+\frac{x^2}{2}+C}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-4A" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-4A">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Se hai una frazione razionale $\frac{P(x)}{Q(x)}$ con $\deg P \ge \deg Q$,
+                    conviene fare la <b>divisione</b>: $\frac{P}{Q} = S(x)+\frac{R(x)}{Q(x)}$ con $\deg R<\deg Q$,
+                    poi si integra termine a termine.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">5</div>
+            <div>
+              <h3>Integrale definito</h3>
+              <p class="stmt">Calcola: $$\int_{0}^{2}\frac{x^2}{x^3+2}\,dx$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-5A">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-5A">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-5A">
+              <div class="boxHeader" data-header="sol-5A">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Pongo $u=x^3+2 \Rightarrow du=3x^2\,dx$ quindi $x^2dx=\frac{du}{3}$.
+                  Limiti: $x=0\Rightarrow u=2$, $x=2\Rightarrow u=10$.
+                  $$\int_0^2 \frac{x^2}{x^3+2}\,dx=\frac13\int_2^{10}\frac{1}{u}\,du
+                    =\frac13[\ln u]_2^{10}=\frac13\ln\!\left(\frac{10}{2}\right)=\frac13\ln 5.$$
+                  <b>Risultato:</b> $$\boxed{\frac13\ln 5}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-5A" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-5A">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Quando vedi un rapporto tipo $\frac{f'(x)}{f(x)}$, usa la sostituzione $u=f(x)$:
+                    $$\int \frac{f'(x)}{f(x)}\,dx=\ln|f(x)|+C.$$
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">6</div>
+            <div>
+              <h3>Integrale definito</h3>
+              <p class="stmt">Calcola: $$\int_{0}^{3}\frac{dx}{\sqrt{2x+3}}$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-6A">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-6A">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-6A">
+              <div class="boxHeader" data-header="sol-6A">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Pongo $u=2x+3 \Rightarrow du=2dx \Rightarrow dx=\frac{du}{2}$.
+                  Limiti: $x=0\Rightarrow u=3$, $x=3\Rightarrow u=9$.
+                  $$\int_0^3\frac{dx}{\sqrt{2x+3}}
+                    =\frac12\int_3^9 u^{-1/2}\,du
+                    =\frac12\cdot 2\,[u^{1/2}]_3^9
+                    =\sqrt{9}-\sqrt{3}=3-\sqrt{3}.$$
+                  <b>Risultato:</b> $$\boxed{3-\sqrt{3}}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-6A" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-6A">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Per integrali con radici di espressioni lineari tipo $\sqrt{ax+b}$:
+                    sostituisci $u=ax+b$ e riconduci a potenze $u^k$.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">7</div>
+            <div>
+              <h3>Integrale definito</h3>
+              <p class="stmt">Calcola: $$\int_{0}^{1}(1+2x)\sqrt{x+x^2}\,dx$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-7A">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-7A">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-7A">
+              <div class="boxHeader" data-header="sol-7A">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Nota che la derivata di $x+x^2$ è $1+2x$. Pongo
+                  $$u=x+x^2 \quad\Rightarrow\quad du=(1+2x)\,dx.$$
+                  Limiti: $x=0\Rightarrow u=0$, $x=1\Rightarrow u=2$.
+                  $$\int_0^1(1+2x)\sqrt{x+x^2}\,dx=\int_0^2 \sqrt{u}\,du
+                    =\left[\frac{2}{3}u^{3/2}\right]_0^2
+                    =\frac{2}{3}\cdot 2^{3/2}=\frac{4\sqrt{2}}{3}.$$
+                  <b>Risultato:</b> $$\boxed{\frac{4\sqrt{2}}{3}}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-7A" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-7A">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Se l’integrando ha forma $f'(x)\cdot (f(x))^{1/2}$, usa la sostituzione $u=f(x)$.
+                    Poi integri una potenza: $\int u^{1/2}du=\frac{2}{3}u^{3/2}$.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">8</div>
+            <div>
+              <h3>Integrale definito</h3>
+              <p class="stmt">Calcola: $$\int_{0}^{1}(x-3)e^x\,dx$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-8A">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-8A">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-8A">
+              <div class="boxHeader" data-header="sol-8A">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Spezzo:
+                  $$\int_0^1(x-3)e^x\,dx=\int_0^1 x e^x\,dx - 3\int_0^1 e^x\,dx.$$
+                  Per parti su $\int x e^x dx$ (oppure formula nota):
+                  $$\int x e^x\,dx=(x-1)e^x + C.$$
+                  Quindi
+                  $$\int_0^1 x e^x\,dx=[(x-1)e^x]_0^1 = 0 - (-1)=1.$$
+                  E
+                  $$-3\int_0^1 e^x\,dx=-3[e^x]_0^1=-3(e-1).$$
+                  Totale:
+                  $$1-3(e-1)=1-3e+3=4-3e.$$
+                  <b>Risultato:</b> $$\boxed{4-3e}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-8A" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-8A">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Con $e^x$ spesso conviene:
+                    <ul style="margin:8px 0 0; padding-left:18px;">
+                      <li>spezzare l’integrale se hai una somma,</li>
+                      <li>usare <b>integrazione per parti</b> su polinomio $\times e^x$.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Optional a -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">a</div>
+            <div>
+              <h3>Opzionale (1 punto): valore medio</h3>
+              <p class="stmt">Determina il valore medio di $y=(2x-1)^2$ nell’intervallo $[0,2]$.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-aA">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-aA">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-aA">
+              <div class="boxHeader" data-header="sol-aA">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Valore medio su $[0,2]$:
+                  $$f_m=\frac{1}{2-0}\int_0^2 (2x-1)^2\,dx.$$
+                  Sviluppo: $(2x-1)^2=4x^2-4x+1$.
+                  $$\int_0^2(4x^2-4x+1)\,dx=\left[\frac{4}{3}x^3-2x^2+x\right]_0^2
+                    =\frac{32}{3}-8+2=\frac{14}{3}.$$
+                  Quindi
+                  $$f_m=\frac12\cdot \frac{14}{3}=\frac{7}{3}.$$
+                  <b>Risultato:</b> $$\boxed{\frac{7}{3}}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-aA" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-aA">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Il valore medio di $f$ su $[a,b]$ è
+                    $$f_m=\frac{1}{b-a}\int_a^b f(x)\,dx.$$
+                    È l’“altezza” del rettangolo con stessa area della regione sotto il grafico.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Summary A -->
+      <div class="summary">
+        <div class="head">Tabella riassuntiva – Versione A (α)</div>
+        <table>
+          <tr>
+            <th>Esercizio</th>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td>8</td>
+            <td>a (opz.)</td>
+          </tr>
+          <tr>
+            <th>Risposta finale</th>
+            <td>a) F, b) V, c) F, d) F</td>
+            <td>$\dfrac{15}{2}\pi$</td>
+            <td>$\dfrac{8}{3}$</td>
+            <td>$\dfrac{x^3}{3}+\dfrac{x^2}{2}+C$</td>
+            <td>$\dfrac13\ln 5$</td>
+            <td>$3-\sqrt{3}$</td>
+            <td>$\dfrac{4\sqrt{2}}{3}$</td>
+            <td>$4-3e$</td>
+            <td>$\dfrac{7}{3}$</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== PANEL B ===================== -->
+    <section id="panel-B" class="panel" role="tabpanel" aria-label="Versione B">
+      <!-- Contenuto identico (stessa verifica, intestazione β). -->
+      <div class="grid">
+        <!-- Clono: per semplicità didattica, stesso contenuto -->
+        <!-- 1 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">1</div>
+            <div>
+              <h3>Vero o falso? (con motivazione)</h3>
+              <p class="stmt">
+                a) Se $F(x)$ è una primitiva di $f(x)$, allora $F(x)$ è unica. <br>
+                b) $\int [f(x)\pm g(x)]\,dx=\int f(x)\,dx \pm \int g(x)\,dx$ <br>
+                c) $\int f(x)g(x)\,dx = \left(\int f(x)\,dx\right)\left(\int g(x)\,dx\right)$ <br>
+                d) Se $\int_a^b f(x)\,dx=0$, allora $f(x)=0$.
+              </p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-1B">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-1B">Mostra/Nascondi teoria</button>
+            <span class="hint">Stesse risposte della versione A.</span>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-1B">
+              <div class="boxHeader" data-header="sol-1B">
+                <strong>Soluzione (V/F + motivo)</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <ul>
+                    <li><b>a) Falso.</b> Primitive: $F(x)+C$.</li>
+                    <li><b>b) Vero.</b> Linearità dell’integrale.</li>
+                    <li><b>c) Falso.</b> Il prodotto non “si separa” (controesempio con $f=g=1$).</li>
+                    <li><b>d) Falso.</b> Area algebrica nulla non implica $f\equiv 0$ (es. $f(x)=x$ su $[-1,1]$).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-1B" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-1B">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Famiglia di primitive $F+C$; linearità; evitare “false proprietà” su prodotti;
+                    interpretazione di $\int_a^b f=0$ come area algebrica.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">2</div>
+            <div>
+              <h3>Volume di rotazione (attorno all’asse $x$)</h3>
+              <p class="stmt">Arco: $y=\sqrt{x}$ per $x\in[1,4]$.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-2B">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-2B">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-2B">
+              <div class="boxHeader" data-header="sol-2B">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  $$V=\pi\int_{1}^{4}(\sqrt{x})^2\,dx=\pi\int_{1}^{4}x\,dx
+                  =\pi\left[\frac{x^2}{2}\right]_{1}^{4}=\frac{15}{2}\pi.$$
+                  <b>Risultato:</b> $$\boxed{\frac{15}{2}\pi}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-2B" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-2B">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Rotazione attorno a $x$: $$V=\pi\int_a^b [f(x)]^2\,dx.$$
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">3</div>
+            <div>
+              <h3>Area tra due grafici</h3>
+              <p class="stmt">Dato $f(x)=2x^2+x-1$ e $g(x)=x+1$, area tra $x=-1$ e $x=1$.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-3B">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-3B">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-3B">
+              <div class="boxHeader" data-header="sol-3B">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  Intersezioni: $2x^2+x-1=x+1\Rightarrow x=\pm1$.
+                  $$A=\int_{-1}^{1}\big[(x+1)-(2x^2+x-1)\big]dx
+                  =\int_{-1}^{1}(2-2x^2)\,dx=\frac{8}{3}.$$
+                  <b>Risultato:</b> $$\boxed{\frac{8}{3}}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-3B" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-3B">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">
+                    Area tra curve: $$A=\int_a^b(\text{sopra}-\text{sotto})\,dx,$$
+                    con $a,b$ dalle intersezioni.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">4</div>
+            <div>
+              <h3>Integrale</h3>
+              <p class="stmt">$$\int \frac{x^3+3x^2+2x}{x+2}\,dx$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-4B">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-4B">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-4B">
+              <div class="boxHeader" data-header="sol-4B">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  $$\frac{x^3+3x^2+2x}{x+2}=x^2+x \Rightarrow \int(x^2+x)\,dx=\frac{x^3}{3}+\frac{x^2}{2}+C.$$
+                  <b>Risultato:</b> $$\boxed{\frac{x^3}{3}+\frac{x^2}{2}+C}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-4B" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-4B">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">Divisione polinomiale quando $\deg P\ge \deg Q$.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">5</div>
+            <div>
+              <h3>Integrale definito</h3>
+              <p class="stmt">$$\int_{0}^{2}\frac{x^2}{x^3+2}\,dx$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-5B">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-5B">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-5B">
+              <div class="boxHeader" data-header="sol-5B">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  $$u=x^3+2,\; du=3x^2dx \Rightarrow \frac13\int_2^{10}\frac1u du=\frac13\ln\left(\frac{10}{2}\right)=\frac13\ln 5.$$
+                  <b>Risultato:</b> $$\boxed{\frac13\ln 5}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-5B" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-5B">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">Forma $\frac{f'}{f}\Rightarrow \ln|f|$.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">6</div>
+            <div>
+              <h3>Integrale definito</h3>
+              <p class="stmt">$$\int_{0}^{3}\frac{dx}{\sqrt{2x+3}}$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-6B">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-6B">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-6B">
+              <div class="boxHeader" data-header="sol-6B">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  $$u=2x+3,\; dx=\frac{du}{2} \Rightarrow \frac12\int_3^9 u^{-1/2}du=[\sqrt{u}]_3^9=3-\sqrt3.$$
+                  <b>Risultato:</b> $$\boxed{3-\sqrt3}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-6B" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-6B">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">Sostituzione lineare per $\sqrt{ax+b}$.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">7</div>
+            <div>
+              <h3>Integrale definito</h3>
+              <p class="stmt">$$\int_{0}^{1}(1+2x)\sqrt{x+x^2}\,dx$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-7B">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-7B">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-7B">
+              <div class="boxHeader" data-header="sol-7B">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  $$u=x+x^2,\; du=(1+2x)dx \Rightarrow \int_0^2\sqrt{u}\,du=\left[\frac{2}{3}u^{3/2}\right]_0^2=\frac{4\sqrt2}{3}.$$
+                  <b>Risultato:</b> $$\boxed{\frac{4\sqrt2}{3}}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-7B" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-7B">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">Schema: $f'(x)\sqrt{f(x)}$ → $u=f(x)$.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">8</div>
+            <div>
+              <h3>Integrale definito</h3>
+              <p class="stmt">$$\int_{0}^{1}(x-3)e^x\,dx$$</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-8B">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-8B">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-8B">
+              <div class="boxHeader" data-header="sol-8B">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  $$\int_0^1(x-3)e^x dx = \int_0^1 x e^x dx - 3\int_0^1 e^x dx
+                  = 1 - 3(e-1)=4-3e.$$
+                  <b>Risultato:</b> $$\boxed{4-3e}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-8B" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-8B">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">Polinomio $\times e^x$ → spesso per parti; e poi calcolo ai limiti.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Optional a -->
+        <article class="card">
+          <div class="cardTop">
+            <div class="badge">a</div>
+            <div>
+              <h3>Opzionale (1 punto): valore medio</h3>
+              <p class="stmt">Valore medio di $y=(2x-1)^2$ in $[0,2]$.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-toggle="sol-aB">Mostra/Nascondi soluzione</button>
+            <button class="btn" data-toggle="th-aB">Mostra/Nascondi teoria</button>
+          </div>
+
+          <div class="collapsible">
+            <div class="box" id="sol-aB">
+              <div class="boxHeader" data-header="sol-aB">
+                <strong>Soluzione</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  $$f_m=\frac{1}{2}\int_0^2(2x-1)^2dx=\frac12\cdot\frac{14}{3}=\frac{7}{3}.$$
+                  <b>Risultato:</b> $$\boxed{\frac{7}{3}}.$$
+                </div>
+              </div>
+            </div>
+
+            <div class="box" id="th-aB" style="margin-top:10px;">
+              <div class="boxHeader" data-header="th-aB">
+                <strong>Ripasso teorico essenziale</strong>
+                <div class="chev">⌄</div>
+              </div>
+              <div class="boxBody">
+                <div class="boxBodyInner">
+                  <div class="mini">Formula: $$f_m=\frac{1}{b-a}\int_a^b f(x)\,dx.$$</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Summary B -->
+      <div class="summary">
+        <div class="head">Tabella riassuntiva – Versione B (β)</div>
+        <table>
+          <tr>
+            <th>Esercizio</th>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td>8</td>
+            <td>a (opz.)</td>
+          </tr>
+          <tr>
+            <th>Risposta finale</th>
+            <td>a) F, b) V, c) F, d) F</td>
+            <td>$\dfrac{15}{2}\pi$</td>
+            <td>$\dfrac{8}{3}$</td>
+            <td>$\dfrac{x^3}{3}+\dfrac{x^2}{2}+C$</td>
+            <td>$\dfrac13\ln 5$</td>
+            <td>$3-\sqrt{3}$</td>
+            <td>$\dfrac{4\sqrt{2}}{3}$</td>
+            <td>$4-3e$</td>
+            <td>$\dfrac{7}{3}$</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <p class="footerNote">
+      Tip: se uno studente sbaglia, fai cercare <b>il passaggio “chiave”</b> (sostituzione, estremi, chi è sopra/sotto).
+    </p>
+  </div>
+
+  <script>
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tabbtn');
+    const panels = { A: document.getElementById('panel-A'), B: document.getElementById('panel-B') };
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+        tabBtns.forEach(b => b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false'));
+        panels.A.classList.toggle('active', t === 'A');
+        panels.B.classList.toggle('active', t === 'B');
+        // Trigger MathJax typeset in case panel switched after load
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+      });
+    });
+
+    // Collapsibles (buttons)
+    document.querySelectorAll('[data-toggle]').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = b.getAttribute('data-toggle');
+        const box = document.getElementById(id);
+        if (!box) return;
+        box.classList.toggle('open');
+        // typeset after opening (for better layout)
+        if (box.classList.contains('open') && window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetPromise([box]);
+        }
+      });
+    });
+
+    // Collapsibles (header click)
+    document.querySelectorAll('[data-header]').forEach(h => {
+      h.addEventListener('click', () => {
+        const id = h.getAttribute('data-header');
+        const box = document.getElementById(id);
+        if (!box) return;
+        box.classList.toggle('open');
+        if (box.classList.contains('open') && window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetPromise([box]);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
